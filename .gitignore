@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+node_modules/
+clips/
+*.mp4
+*.mov
+jobs.json
