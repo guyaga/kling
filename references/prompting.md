@@ -1,6 +1,6 @@
 # Prompting Kling 4.5 Preview
 
-Sources: Pika's "Kling 4.5 Preview: Prompt Guide" (pika.art/learn/kling-4-5-preview-prompt-guide), Runware's prompting guide (runware.ai/docs/models/klingai-video-4-5-preview/guides/prompting), Kling's own multi-image guide (`kling skill_catalog` → `kling-45-preview-multi-image-ref-video`), and test runs. Read December 2026. Anime has its own file: [anime.md](anime.md).
+Sources: Pika's "Kling 4.5 Preview: Prompt Guide" (pika.art/learn/kling-preview-prompt-guide), Runware's prompting guide (runware.ai/docs/models/klingai-video-4-5-preview/guides/prompting), Kling's own multi-image guide (`kling skill_catalog` → `kling-45-preview-multi-image-ref-video`), and test runs. Read December 2026. Anime has its own file: [anime.md](anime.md).
 
 ## What it is
 - 3-45 seconds, 480p or 1080p, six aspect ratios, sound on every clip (dialogue with lip-sync, music, ambience).

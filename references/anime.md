@@ -1,6 +1,6 @@
 # Anime with Kling 4.5
 
-Kling 4.5 is strong at anime: clean line art that holds from frame to frame, believable cel shading, anime camera grammar, and Japanese dialogue with good lip-sync. Sources: Pika's tutorial "Anime scene with Kling 4.5 Preview" (pika.art/learn/anime-scene-kling-4-5-preview), the general guide in [prompting.md](prompting.md), and test runs.
+Kling 4.5 is strong at anime: clean line art that holds from frame to frame, believable cel shading, anime camera grammar, and Japanese dialogue with good lip-sync. Sources: Pika's tutorial "Anime scene with Kling 4.5 Preview" (pika.art/learn/anime-scene-kling-preview), the general guide in [prompting.md](prompting.md), and test runs.
 
 ## Settings
 | Setting | Pick |

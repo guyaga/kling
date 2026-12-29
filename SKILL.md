@@ -1,5 +1,5 @@
 ---
-name: kling-4-5
+name: kling
 description: Make videos with Kling 4.5 Preview (Kling AI, "Kling 4.5", kling-video-v4_5_preview) on fal, Pika or Higgsfield - anime scenes and fights, manga panels brought to life, first and last frame shots, up to 9 reference images in one scene, 3-45 second clips with sound and lip-synced dialogue. Writes the prompt the way Kling reads it (story, timed beats, look, rules, avoid), makes a cheap 480p draft, then finishes that same draft at 1080p. Always shows the price and waits for a yes; never submits a job twice. Use whenever the user mentions Kling, Kling 4.5, wants an anime or manga-style video, a sakuga fight, a clip that goes from one picture to another (first + last frame), or asks to write or fix a Kling prompt.
 ---
 
@@ -75,7 +75,7 @@ Six copy-paste prompts (rooftop, cozy kitchen, sakuga duel, manga panel, romance
 The bundled runner does price, submit, poll and download. Node 18+, no packages.
 
 ```bash
-R="$HOME/.claude/skills/kling-4-5/video.mjs"
+R="$HOME/.claude/skills/kling/video.mjs"
 
 # 1. price (no charge)
 node "$R" price --model kling-4.5 --duration 5 --resolution 480p --aspect 16:9
@@ -105,7 +105,7 @@ ffmpeg -v error -y -i clips/shot1.mp4 -vf "fps=2,scale=480:-1,tile=4x3" -frames:
 Look at the sheet. Check style holds, characters stay the same, the ending matches the last frame, no text or logos crept in. Drafts carry small marks in the corners on some routes; the 1080p final doesn't.
 
 ## Setup
-`node $HOME/.claude/skills/kling-4-5/setup.mjs` checks Node, ffprobe, and each provider, and says what's connected. `--install` installs the fal CLI (genmedia) and the Higgsfield CLI. You need one provider:
+`node $HOME/.claude/skills/kling/setup.mjs` checks Node, ffprobe, and each provider, and says what's connected. `--install` installs the fal CLI (genmedia) and the Higgsfield CLI. You need one provider:
 - **fal**: genmedia CLI (`genmedia setup`) or `FAL_KEY`.
 - **Pika**: `PIKA_API_KEY` (REST only).
 - **Higgsfield**: `higgsfield auth login`, or `HF_API_KEY` for the API.

@@ -15,7 +15,7 @@
 Paste this into Claude Code:
 
 ```
-Install the kling-4-5 skill: clone https://github.com/guyaga/kling-4-5 into ~/.claude/skills/kling-4-5 (on Windows %USERPROFILE%\.claude\skills\kling-4-5). Then run node ~/.claude/skills/kling-4-5/setup.mjs and tell me what is connected and what I still need. If no provider is connected, help me connect fal (genmedia CLI) step by step.
+Install the kling skill: clone https://github.com/guyaga/kling into ~/.claude/skills/kling (on Windows %USERPROFILE%\.claude\skills\kling). Then run node ~/.claude/skills/kling/setup.mjs and tell me what is connected and what I still need. If no provider is connected, help me connect fal (genmedia CLI) step by step.
 ```
 
 ## First requests to try
