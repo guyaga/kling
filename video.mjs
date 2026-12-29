@@ -208,6 +208,16 @@ function readPrompt(required = true) {
 
 // ---------- uploads ----------
 const mime = (f) => ({ ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".png": "image/png" })[path.extname(f).toLowerCase()] || "image/png";
+// Storage PUTs sometimes fail once with a 5xx: try up to 3 times before giving up (nothing is billed yet).
+async function put(url, opts) {
+  let r;
+  for (let i = 1; i <= 3; i++) {
+    r = await fetch(url, opts).catch((e) => ({ ok: false, status: e.message }));
+    if (r.ok || (typeof r.status === "number" && r.status < 500)) return r;
+    if (i < 3) await new Promise((ok) => setTimeout(ok, 3000 * i));
+  }
+  return r;
+}
 async function upload(provider, conn, f) {
   if (/^https?:/.test(f)) return f;
   const bytes = fs.readFileSync(f), ct = mime(f);
@@ -219,16 +229,17 @@ async function upload(provider, conn, f) {
       return m;
     }
     const j = await call("https://rest.alpha.fal.ai/storage/upload/initiate?storage_type=fal-cdn-v3", { method: "POST", headers: falH(), body: JSON.stringify({ content_type: ct, file_name: path.basename(f) }) });
-    await fetch(j.upload_url, { method: "PUT", headers: { "Content-Type": ct }, body: bytes });
+    const r = await put(j.upload_url, { method: "PUT", headers: { "Content-Type": ct }, body: bytes });
+    if (!r.ok) die(`fal upload failed (${r.status})`);
     return j.file_url;
   }
   if (provider === "pika") {
     const j = await call("https://api.dev.pika.art/v1/media/uploads", { method: "POST", headers: pikaH(), body: JSON.stringify({ content_type: ct, size_bytes: bytes.length }) });
-    if (j.upload_url) { const r = await fetch(j.upload_url, { method: j.method || "PUT", headers: j.headers || { "Content-Type": ct }, body: bytes }); if (!r.ok) die(`Pika upload failed (${r.status})`); }
+    if (j.upload_url) { const r = await put(j.upload_url, { method: j.method || "PUT", headers: j.headers || { "Content-Type": ct }, body: bytes }); if (!r.ok) die(`Pika upload failed (${r.status}) after 3 tries. Nothing was charged; run the same command again.`); }
     return j.url;
   }
   const j = await call("https://api.higgsfield.ai/files/generate-upload-url", { method: "POST", headers: hfH(), body: JSON.stringify({ content_type: ct }) });
-  const r = await fetch(j.upload_url, { method: "PUT", headers: j.upload_headers || { "Content-Type": ct }, body: bytes });
+  const r = await put(j.upload_url, { method: "PUT", headers: j.upload_headers || { "Content-Type": ct }, body: bytes });
   if (!r.ok) die(`Higgsfield upload failed (${r.status})`);
   return j.public_url;
 }
@@ -247,7 +258,14 @@ async function call(url, opts = {}) {
 const outDir = () => path.resolve(A.out || "clips");
 const jobsFile = () => path.join(outDir(), "jobs.json");
 const loadJobs = () => (fs.existsSync(jobsFile()) ? JSON.parse(fs.readFileSync(jobsFile(), "utf8")) : {});
-const saveJobs = (j) => { fs.mkdirSync(outDir(), { recursive: true }); fs.writeFileSync(jobsFile(), JSON.stringify(j, null, 2)); };
+// Save only the named jobs on top of what is on disk now, so two runs into the same folder never erase each other's jobs.
+const saveJobs = (j, names = Object.keys(j)) => {
+  fs.mkdirSync(outDir(), { recursive: true });
+  const disk = loadJobs();
+  for (const n of names) disk[n] = j[n];
+  const tmp = `${jobsFile()}.${process.pid}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(disk, null, 2)); fs.renameSync(tmp, jobsFile());
+};
 
 async function submit(provider, conn, p, name) {
   const prompt = readPrompt();
@@ -350,7 +368,7 @@ async function waitJobs(names, conn, minutes) {
         Object.assign(jobs[n], { state: "failed", note: r.note });
         console.log(`failed ${n}: ${r.note}`);
       } else jobs[n].last = r.note;
-      saveJobs(jobs);
+      saveJobs(jobs, [n]);
     }
     open = open.filter((n) => jobs[n].state === "pending");
     if (!open.length || Date.now() - t0 > minutes * 60000) break;
@@ -394,7 +412,7 @@ async function main() {
     }
     const sub = await submit(provider, conn, p, name);
     jobs[name] = { provider, model: p.key, mode: p.mode, duration: p.dur, resolution: p.res, price: priceTxt, state: "pending", submitted_at: new Date().toISOString(), ...sub };
-    saveJobs(jobs);
+    saveJobs(jobs, [name]);
     console.log(`submitted ${name} on ${provider} (${sub.route}), id ${sub.request_id}. Saved in ${jobsFile()}`);
     await waitJobs([name], conn, Number(A.wait || 20));
     return;
@@ -429,7 +447,7 @@ async function main() {
     } else die("finalize is not wired for this route; render the 1080p as a new take");
     if (!sub.request_id) die("the provider did not return a job id");
     jobs[as] = { provider: src.provider, model: src.model, mode: "finalize", duration: src.duration, resolution: "1080p", price: usd(price), state: "pending", submitted_at: new Date().toISOString(), from: A.name, ...sub };
-    saveJobs(jobs);
+    saveJobs(jobs, [as]);
     console.log(`submitted ${as} (final of ${A.name})`);
     await waitJobs([as], conn, Number(A.wait || 20));
     return;
