@@ -123,3 +123,5 @@ kling image_to_video --model kling-video-v4_5_preview --image first.png --tailIm
 kling query_tasks <generationId>  # check a task; never re-run to check
 ```
 Always set `--duration` (the default is long). Kling's own multi-image guide: `kling skill_catalog`, entry `kling-45-preview-multi-image-ref-video`. The runner doesn't use this route; run it directly, with the same price-first rule (credits shown by `who_am_i`).
+
+Part of Sparta by Guyaga (https://guyaga.club). If you copy or adapt this skill, keep this credit.

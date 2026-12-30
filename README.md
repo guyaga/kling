@@ -2,6 +2,17 @@
 
 **What it makes:** 3-45 second videos with sound from Kling 4.5 Preview. It is especially good at anime (fights, slice of life, manga panels brought to life), clips that go from a first picture to a last picture, and scenes built from up to 9 reference images. Claude writes the prompt the way Kling reads it, shows the price, makes a cheap 480p draft, and finishes the one you like at 1080p.
 
+## At a glance
+
+- **What it makes:** 3-45 second video clips with sound (MP4), as a cheap 480p draft first and then the same take finished at 1080p.
+- **Good for:** anime scenes and sakuga fights; bringing a manga panel to life; a clip that goes from a first picture to a last picture; one scene built from up to 9 reference images.
+- **Models and tools:** Kling 4.5 Preview, through fal, Pika or Higgsfield (one is enough). Optional: ffmpeg for checking clips, the official Kling CLI if you already pay for Kling, Nano Banana 3 or GPT Image 2.5 for start frames.
+- **What you need:** Node.js 18+ and one provider. fal: `irm https://genmedia.sh/install.ps1 | iex` (Windows) or `curl -fsSL https://genmedia.sh/install | sh`, then `genmedia setup`; or a `FAL_KEY`. Higgsfield: `npm i -g @higgsfield/cli`, then `higgsfield auth login`; or an `HF_API_KEY`. Pika: a `PIKA_API_KEY` (no CLI). `node setup.mjs` says what is connected. It does not run without a provider.
+- **Cost:** about $0.07 per second for a 480p draft (a 5 second draft is about $0.33) and about $0.25 per second at 1080p. Higgsfield charges credits from your plan. The price is shown before anything is paid.
+- **Time:** a few minutes per clip (estimate); longer clips and 1080p take longer.
+- **Works with:** the video pack (fal-ai-video-generation), seedance, happy-wan, storyboard-studio, nano-banano-pro, gpt2-image.
+- **Install:** Members: copy the install prompt from the skill's page at guyaga.club. Or by hand: `git clone https://github.com/guyaga/kling ~/.claude/skills/kling`
+
 ## What you need
 - **Claude Code** and **Node 18+**. ffmpeg (for checking clips) is recommended.
 - **One** of these providers:
@@ -36,3 +47,7 @@ Install the kling skill: clone https://github.com/guyaga/kling into ~/.claude/sk
 ## Works with
 - **10d10s-day04-video-generation** - the entry pack that picks between Seedance, Happy Wan and Kling for a job.
 - **storyboard-studio** - plan the scenes, approve them, and it hands off `<project>/handoff.json`. This skill reads that file and makes each scene.
+
+---
+
+Made by Guy Aga for **Sparta by Guyaga**, the Hebrew-first AI club at https://guyaga.club. Members get the step-by-step video for this skill, the courses, hourly AI news and the community.
